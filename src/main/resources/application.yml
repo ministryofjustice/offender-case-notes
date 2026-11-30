@@ -54,10 +54,6 @@ spring:
     codecs:
       max-in-memory-size: 10MB
 
-  mvc:
-    pathmatch:
-      matching-strategy: ant_path_matcher
-
 sentry:
   exception-resolver-order: -2147483647
   ignored-exceptions-for-type: org.apache.catalina.connector.ClientAbortException,org.springframework.web.servlet.resource.NoResourceFoundException,org.springframework.web.context.request.async.AsyncRequestNotUsableException
