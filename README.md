@@ -4,7 +4,7 @@
 [![Docker Repository on GHCR](https://img.shields.io/badge/ghcr.io-repository-2496ED.svg?logo=docker)](https://ghcr.io/ministryofjustice/offender-case-notes)
 [![Pipeline [test -> build -> deploy]](https://github.com/ministryofjustice/offender-case-notes/actions/workflows/pipeline.yml/badge.svg?branch=main)](https://github.com/ministryofjustice/offender-case-notes/actions/workflows/pipeline.yml)
 [![codecov](https://codecov.io/github/ministryofjustice/offender-case-notes/graph/badge.svg?token=EQ8ADME9KY)](https://codecov.io/github/ministryofjustice/offender-case-notes)
-[![API docs](https://img.shields.io/badge/API_docs_(needs_VPN)-view-85EA2D.svg?logo=swagger)](https://dev.offender-case-notes.service.justice.gov.uk/swagger-ui/index.html?configUrl=/v3/api-docs)
+[![API docs](https://img.shields.io/badge/API_docs_-view-85EA2D.svg?logo=swagger)](https://dev.offender-case-notes.service.justice.gov.uk/swagger-ui/index.html)
 [![Event docs](https://img.shields.io/badge/Event_docs-view-85EA2D.svg)](https://studio.asyncapi.com/?url=https://raw.githubusercontent.com/ministryofjustice/offender-case-notes/main/async-api.yml&readOnly)
 [![Database schema](https://img.shields.io/badge/Database_schema-view-85EA2D.svg)](https://ministryofjustice.github.io/offender-case-notes/)
 
@@ -26,6 +26,6 @@ For detailed insights into the architectural decisions made during the project t
 ## Performance Tests
 
 A basic performance test has been ran and is in the project to enable rerunning as a way of monitoring performance.
-The performance tests are intended to be ran from a local machine. 
+The performance tests are intended to be ran from a local machine.
 
 [How to run performance tests from a local machine](performance-testing.md)

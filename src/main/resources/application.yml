@@ -45,7 +45,8 @@ spring:
             client-id: ${offender.case.notes.client.id}
             client-secret: ${offender.case.notes.client.secret}
             authorization-grant-type: client_credentials
-            scope: read
+            scope:
+              - read
         provider:
           hmpps-auth:
             token-uri: ${oauth.api.base.url}/oauth/token
@@ -99,6 +100,7 @@ springdoc:
   swagger-ui:
     enabled: false
     filter: true
+    version: 5.34.1
 
 hmpps:
   sar:
