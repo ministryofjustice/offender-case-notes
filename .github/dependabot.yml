@@ -52,6 +52,9 @@ updates:
     cooldown:
       default-days: 7
     ignore:
+      - dependency-name: "postgres"
+        versions:
+          - ">18"
       - dependency-name: "localstack/localstack"
         versions:
           - ">4"
