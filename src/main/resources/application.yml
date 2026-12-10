@@ -105,7 +105,6 @@ springdoc:
   swagger-ui:
     enabled: false
     filter: true
-    version: 5.34.1
 
 hmpps:
   sar:

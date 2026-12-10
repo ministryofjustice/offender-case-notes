@@ -8,11 +8,16 @@ import io.swagger.v3.oas.models.Components
 import io.swagger.v3.oas.models.OpenAPI
 import io.swagger.v3.oas.models.info.Contact
 import io.swagger.v3.oas.models.info.Info
+import io.swagger.v3.oas.models.security.OAuthFlow
+import io.swagger.v3.oas.models.security.OAuthFlows
+import io.swagger.v3.oas.models.security.Scopes
 import io.swagger.v3.oas.models.security.SecurityRequirement
 import io.swagger.v3.oas.models.security.SecurityScheme
 import io.swagger.v3.oas.models.servers.Server
 import io.swagger.v3.oas.models.tags.Tag
+import org.springdoc.core.customizers.OpenApiCustomizer
 import org.springdoc.core.customizers.OperationCustomizer
+import org.springframework.beans.factory.annotation.Value
 import org.springframework.boot.info.BuildProperties
 import org.springframework.context.ApplicationContext
 import org.springframework.context.annotation.Bean
@@ -35,16 +40,21 @@ const val ADMIN_ONLY = "Admin only"
 const val NOMIS_SYNC_ONLY = "NOMIS sync only"
 
 @Configuration
-class OpenApiConfiguration(buildProperties: BuildProperties, private val context: ApplicationContext) {
+class OpenApiConfiguration(
+  buildProperties: BuildProperties,
+  private val context: ApplicationContext,
+  @Value($$"${oauth.api.base.url}") val oauthUrl: String,
+) {
   private val version: String = buildProperties.version ?: "unknown"
 
   @Bean
   fun customOpenAPI(): OpenAPI = OpenAPI()
     .servers(
       listOf(
-        Server().url("https://offender-case-notes.service.justice.gov.uk").description("prod"),
-        Server().url("https://preprod.offender-case-notes.service.justice.gov.uk").description("preprod"),
         Server().url("https://dev.offender-case-notes.service.justice.gov.uk").description("dev"),
+        Server().url("https://preprod.offender-case-notes.service.justice.gov.uk").description("preprod"),
+        Server().url("https://offender-case-notes.service.justice.gov.uk").description("prod"),
+        Server().url("http://localhost:8080").description("local"),
       ),
     )
     .info(
@@ -127,7 +137,14 @@ class OpenApiConfiguration(buildProperties: BuildProperties, private val context
           .scheme("bearer")
           .bearerFormat("JWT")
           .`in`(SecurityScheme.In.HEADER)
-          .name("Authorization"),
+          .name("Authorization")
+          .description("An HMPPS Auth access token."),
+      ).addSecuritySchemes(
+        "hmpps-auth",
+        SecurityScheme()
+          .flows(getFlows())
+          .type(SecurityScheme.Type.OAUTH2)
+          .openIdConnectUrl("$oauthUrl/.well-known/openid-configuration"),
       ),
     )
     .addSecurityItem(SecurityRequirement().addList("bearer-jwt", listOf("read", "write")))
@@ -145,6 +162,29 @@ class OpenApiConfiguration(buildProperties: BuildProperties, private val context
       Tag().name(ADMIN_ONLY)
         .description("Endpoints for case notes admin only - Not to be used by any service other than those used by central admin"),
     )
+
+  private fun getFlows(): OAuthFlows {
+    val flows = OAuthFlows()
+    val clientCredflow = OAuthFlow()
+    clientCredflow.tokenUrl = "$oauthUrl/oauth/token"
+    val scopes = Scopes()
+      .addString("read", "Allows read of data")
+      .addString("write", "Allows write of data")
+    clientCredflow.scopes = scopes
+    val authflow = OAuthFlow()
+    authflow.authorizationUrl = "$oauthUrl/oauth/authorize"
+    authflow.tokenUrl = "$oauthUrl/oauth/token"
+    authflow.scopes = scopes
+    return flows.clientCredentials(clientCredflow).authorizationCode(authflow)
+  }
+
+  @Bean
+  fun openAPICustomiser(): OpenApiCustomizer = OpenApiCustomizer { openApi ->
+    openApi.paths
+      ?.values
+      ?.flatMap { it.readOperations() }
+      ?.forEach { it.addSecurityItem(SecurityRequirement().addList("bearer-jwt")) }
+  }
 
   @Bean
   fun preAuthorizeCustomizer(): OperationCustomizer = OperationCustomizer { operation, handlerMethod ->

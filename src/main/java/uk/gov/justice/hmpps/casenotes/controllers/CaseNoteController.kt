@@ -82,10 +82,10 @@ class CaseNoteController(
     description =
     """
     This endpoint should be used for adding a user supplied case note for an offender.
-    
-    System generated case notes, i.e. those generated as a side effect of another service, are supported but their usage is discouraged. 
+
+    System generated case notes, i.e. those generated as a side effect of another service, are supported but their usage is discouraged.
     HMPPS intends case notes to only be supplied by users. Case notes used to inform of a change in another service, for example alerts being added or closed, should be considered deprecated and alternative methods of displaying this information to users should be pursued.
-    
+
     An example alternative solution: a dedicated widget showing summary information on the prisoner profile provides improved context at a glance about a prisoner.
     """,
   )
@@ -156,7 +156,7 @@ class CaseNoteController(
   @Operation(summary = "Deprecated endpoint for deleting a case note", deprecated = true)
   @ResponseStatus(HttpStatus.NO_CONTENT)
   @DeleteMapping("/{personIdentifier}/{caseNoteId}")
-  fun deleteCaseNote(
+  fun deleteCaseNoteDeprecated(
     @Parameter(description = "Person Identifier", required = true, example = "A1234AA")
     @PathVariable personIdentifier: String,
     @Parameter(description = "Case Note Id", required = true, example = "518b2200-6489-4c77-8514-10cf80ccd488")
