@@ -99,7 +99,7 @@ class SyncController(private val sync: SyncCaseNotes) {
   @ResponseStatus(HttpStatus.NO_CONTENT)
   @DeleteMapping("sync/case-notes/{id}")
   @PreAuthorize("hasRole('$ROLE_CASE_NOTES_SYNC')")
-  fun deleteCaseNote(@PathVariable id: UUID) = sync.deleteCaseNote(id)
+  fun deleteCaseNoteForSync(@PathVariable id: UUID) = sync.deleteCaseNote(id)
 
   @GetMapping("sync/case-notes/{personIdentifier}")
   @PreAuthorize("hasRole('$ROLE_CASE_NOTES_SYNC')")

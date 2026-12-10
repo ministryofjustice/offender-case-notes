@@ -1,7 +1,7 @@
 @file:Suppress("UnstableApiUsage")
 
 plugins {
-  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.2"
+  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.3"
   kotlin("plugin.spring") version "2.4.21"
   kotlin("plugin.jpa") version "2.4.21"
   id("io.gatling.gradle") version "3.16.1"
@@ -44,18 +44,14 @@ dependencies {
   implementation("javax.transaction:javax.transaction-api:1.3")
 
   implementation("javax.xml.bind:jaxb-api:2.3.1")
-  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.0")
-  constraints {
-    // Temporarily pin swagger-ui for dompurify issues CVE-2026-11680(2-4)
-    implementation("org.webjars:swagger-ui:5.34.1")
-  }
+  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1")
   implementation("org.apache.commons:commons-text:1.15.0")
   implementation("com.fasterxml.uuid:java-uuid-generator:5.2.0")
   implementation("com.pauldijou:jwt-core_2.11:5.0.0")
   implementation("com.google.guava:guava:33.8.0-jre")
 
   implementation(platform("com.amazonaws:aws-java-sdk-bom:1.12.797"))
-  implementation("software.amazon.awssdk:sns:2.59.13")
+  implementation("software.amazon.awssdk:sns:2.59.15")
 
   testAnnotationProcessor("org.projectlombok:lombok:1.18.48")
   testCompileOnly("org.projectlombok:lombok:1.18.48")
@@ -78,7 +74,6 @@ dependencies {
   testImplementation("org.springframework.security.oauth:spring-security-oauth2:2.5.2.RELEASE")
   testImplementation("org.springframework.security:spring-security-jwt:1.1.1.RELEASE")
   testImplementation("org.mockito.kotlin:mockito-kotlin:6.4.0")
-  testImplementation("io.swagger.parser.v3:swagger-parser-v3:2.1.49")
   // TODO - CDPS-2198 - Delete this
   testImplementation("net.javacrumbs.json-unit:json-unit-assertj:6.4.1")
 }

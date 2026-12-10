@@ -57,6 +57,7 @@ jobs:
     needs:
       - app_version
     with:
+      test-report-continue-on-error: true # publishing report with dorny/test-reporter fails with transient 404s
       gradle-command: 'BUILD_NUMBER=${{ needs.app_version.outputs.version}} ./gradlew assemble check'
       upload-build-artifacts: ${{ github.ref == 'refs/heads/main' }}
       java-version: '25'

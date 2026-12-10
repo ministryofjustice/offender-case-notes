@@ -64,11 +64,16 @@ server:
   port: 8080
   servlet:
     context-path: /
-  forward-headers-strategy: native
+  request:
+    header:
+      forwarded:
+        strategy: web_server
   tomcat:
     remoteip:
       remote-ip-header: x-forwarded-for
       protocol-header: x-forwarded-proto
+    servlet:
+      use-relative-redirects: false
   shutdown: graceful
 
 management:
@@ -100,7 +105,6 @@ springdoc:
   swagger-ui:
     enabled: false
     filter: true
-    version: 5.34.1
 
 hmpps:
   sar:

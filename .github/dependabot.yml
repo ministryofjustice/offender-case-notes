@@ -1,5 +1,12 @@
 version: 2
 
+registries:
+  hmpps-helm-charts:
+    type: helm-registry
+    url: https://ministryofjustice.github.io/hmpps-helm-charts
+    username: anonymous
+    password: anonymous
+
 multi-ecosystem-groups:
   infrastructure:
     schedule:
@@ -45,6 +52,9 @@ updates:
     cooldown:
       default-days: 7
     ignore:
+      - dependency-name: "postgres"
+        versions:
+          - ">18"
       - dependency-name: "localstack/localstack"
         versions:
           - ">4"
@@ -59,6 +69,7 @@ updates:
         - "ministryofjustice/*"
   - package-ecosystem: "helm"
     multi-ecosystem-group: "infrastructure"
+    registries: "*"
     directories:
       - "/helm_deploy/*"
     patterns:
