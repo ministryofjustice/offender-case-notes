@@ -58,7 +58,22 @@ spring:
 sentry:
   exception-resolver-order: -2147483647
   ignored-exceptions-for-type: org.apache.catalina.connector.ClientAbortException,org.springframework.web.servlet.resource.NoResourceFoundException,org.springframework.web.context.request.async.AsyncRequestNotUsableException
-  send-default-pii: false
+  data-collection:
+    user-info: false
+    cookies:
+      mode: off
+    http-headers:
+      request:
+        mode: off
+      response:
+        mode: off
+    http-bodies: []
+    url-query-params:
+      mode: off
+    graphql:
+      document: false
+      variables: false
+    file-paths: false
 
 server:
   port: 8080
